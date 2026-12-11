@@ -1,5 +1,6 @@
 
 import React from "react";
+import RegressionModalities from "./RegressionModalities.tsx";
 
 interface ServicePageProps {
   title: string;
@@ -705,6 +706,8 @@ const ServicePage: React.FC<ServicePageProps> = ({
       )}
 
       <div className="service-page-content">
+        {isPLR && <RegressionModalities />}
+
         {isManifestation && (
           <section className="manifestation-tabs-section">
             <div className="manifestation-tabs-inner">
