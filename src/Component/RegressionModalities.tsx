@@ -11,12 +11,19 @@ export default function RegressionModalities() {
   return (
     <section className="ssf-regression-modalities" aria-labelledby="ssf-regression-heading">
       <style>{`
-        .ssf-regression-modalities { max-width: 1200px; margin: 28px auto 0; padding: 32px 24px; background: #f8f6ef; border: 1px solid #d6c8a6; border-radius: 18px; color: #35463b; box-sizing: border-box; }
-        .ssf-regression-modalities h2 { text-align: center; color: #164632; margin: 0 0 24px; font-size: clamp(24px, 3vw, 34px); }
-        .ssf-regression-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 0; }
-        .ssf-regression-tabs button { font: inherit; font-weight: 600; cursor: pointer; padding: 18px 12px; min-height: 60px; border: 1px solid #b8a477; border-radius: 10px; background: white; color: #164632; }
+        .ssf-regression-modalities { width: 92%; max-width: 1440px; margin: 28px auto 0; padding: clamp(20px,3vw,38px); background: linear-gradient(135deg,#f9f7ef,#edf3e9); border: 1px solid #d6c8a6; border-radius: 24px; color: #35463b; box-sizing: border-box; }
+        .ssf-regression-eyebrow { display: block; text-align: center; color: #806326; font-size: 12px; font-weight: 700; letter-spacing: 2.4px; margin-bottom: 10px; }
+        .ssf-regression-modalities h2 { text-align: center; color: #164632; margin: 0 0 26px; font-family: Georgia,serif; font-size: clamp(26px,3.4vw,40px); }
+        .ssf-regression-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+        .ssf-regression-tabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font: inherit; cursor: pointer; padding: 22px 16px; min-height: 176px; border: 1px solid #c6b78e; border-radius: 18px; background: #fffefa; color: #164632; box-shadow: 0 6px 18px #173d2c0c; transition: background .2s, box-shadow .2s, transform .2s; }
+        .ssf-regression-tabs button:hover { transform: translateY(-3px); box-shadow: 0 10px 22px #173d2c18; }
         .ssf-regression-tabs button[aria-expanded="true"] { background: #164632; color: white; }
         .ssf-regression-tabs button:focus-visible { outline: 3px solid #967637; outline-offset: 3px; }
+        .ssf-regression-symbol { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e8efe3; color: #164632; font-size: 27px; }
+        .ssf-regression-label { font-family: Georgia,serif; font-weight: 700; font-size: clamp(17px,1.7vw,23px); line-height: 1.25; }
+        .ssf-regression-toggle { font-size: 12px; font-weight: 600; color: #806326; }
+        .ssf-regression-tabs button[aria-expanded="true"] .ssf-regression-toggle { color: #f1dfb5; }
+        @media(prefers-reduced-motion:reduce) { .ssf-regression-tabs button { transition: none; } .ssf-regression-tabs button:hover { transform: none; } }
         .ssf-regression-panel[hidden] { display: none; }
         .ssf-regression-panel { margin-top: 20px; background: white; border: 1px solid #d6c8a6; border-radius: 12px; padding: clamp(18px,4vw,36px); line-height: 1.75; overflow-wrap: anywhere; }
         .ssf-regression-panel h3 { color: #164632; font-size: clamp(22px,3vw,30px); margin: 0 0 8px; }
@@ -25,11 +32,12 @@ export default function RegressionModalities() {
         .ssf-regression-panel .ssf-regression-tagline { color: #806326; font-style: italic; }
         .ssf-regression-panel ul { padding-left: 24px; margin: 8px 0 20px; }
         .ssf-regression-panel .ssf-regression-focus { background: #eaf0e6; padding: 16px; border-radius: 8px; margin: 20px 0; }
-        @media(max-width:600px) { .ssf-regression-modalities { margin: 20px 12px 0; padding: 18px 12px; } .ssf-regression-tabs { grid-template-columns: 1fr; gap: 8px; } .ssf-regression-tabs button { min-height: 48px; padding: 12px; } }
+        @media(max-width:600px) { .ssf-regression-modalities { margin: 20px auto 0; padding: 20px 14px; } .ssf-regression-tabs { grid-template-columns: 1fr; gap: 8px; } .ssf-regression-tabs button { min-height: 100px; padding: 14px; gap: 6px; } }
       `}</style>
+      <span className="ssf-regression-eyebrow">A JOURNEY OF SELF-DISCOVERY</span>
       <h2 id="ssf-regression-heading">Explore Our Regression Modalities</h2>
       <div className="ssf-regression-tabs" role="group" aria-label="Regression modalities">
-        {modalities.map(item => <button key={item.id} type="button" aria-expanded={active === item.id} aria-controls="ssf-regression-panel" onClick={() => setActive(previous => previous === item.id ? null : item.id)}>{item.label} <span aria-hidden="true">{active === item.id ? "−" : "+"}</span></button>)}
+        {modalities.map(item => <button key={item.id} type="button" aria-expanded={active === item.id} aria-controls="ssf-regression-panel" onClick={() => setActive(previous => previous === item.id ? null : item.id)}><span className="ssf-regression-symbol" aria-hidden="true">{item.id === "plr" ? "∞" : item.id === "womb" ? "❋" : "♡"}</span><span className="ssf-regression-label">{item.label}</span><span className="ssf-regression-toggle" aria-hidden="true">{active === item.id ? "Close −" : "Explore +"}</span></button>)}
       </div>
       <div className="ssf-regression-panel" id="ssf-regression-panel" hidden={active === null} aria-live="polite">
         {active === "plr" && <>
