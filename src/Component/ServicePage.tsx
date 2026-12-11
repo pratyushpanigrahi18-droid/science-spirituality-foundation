@@ -623,6 +623,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
           }
 
           /* PLR-only wider icon cards */
+          .service-page .plr-concerns-section { padding-top: 28px; }
           .service-page .plr-concerns-grid { max-width: 1440px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
           .service-page .plr-concern-card { min-width: 0; min-height: 140px; flex-direction: column; gap: 12px; padding: 24px; background: linear-gradient(145deg, #fffefa, #f3f7f0); border: 1px solid rgba(40,92,63,.18); }
           .service-page .plr-concern-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #e9f1e6; color: #285b40; font-size: 26px; flex-shrink: 0; }
@@ -707,6 +708,34 @@ const ServicePage: React.FC<ServicePageProps> = ({
 
       <div className="service-page-content">
         {isPLR && <RegressionModalities />}
+        {isPLR && (
+          <section className="plr-concerns-section">
+            <div className="plr-concerns-title">
+              <h2>What Would You Like to Explore?</h2>
+
+              <p>
+                Choose an area you would like to explore during your
+                Past Life Regression enquiry.
+              </p>
+            </div>
+
+            <div className="plr-concerns-grid">
+              {plrConcerns.map((concern) => (
+                <a
+                  key={concern.name}
+                  href="#booking"
+                  className="plr-concern-card"
+                  onClick={(event) =>
+                    handleConcernClick(event, "Past Life Regression")
+                  }
+                >
+                  <span className="plr-concern-icon" aria-hidden="true">{concern.icon}</span>
+                  <div className="plr-concern-name">{concern.name}</div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {isManifestation && (
           <section className="manifestation-tabs-section">
@@ -909,7 +938,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
           </section>
         )}
 
-        {!isReiki && sections.map((section, index) => (
+        {!isReiki && !isPLR && sections.map((section, index) => (
           <section className="service-page-section" key={index}>
             {section.title && <h2>{section.title}</h2>}
             {section.heading && <h2>{section.heading}</h2>}
@@ -1008,34 +1037,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
           </section>
         )}
 
-        {isPLR && (
-          <section className="plr-concerns-section">
-            <div className="plr-concerns-title">
-              <h2>What Would You Like to Explore?</h2>
 
-              <p>
-                Choose an area you would like to explore during your
-                Past Life Regression enquiry.
-              </p>
-            </div>
-
-            <div className="plr-concerns-grid">
-              {plrConcerns.map((concern) => (
-                <a
-                  key={concern.name}
-                  href="#booking"
-                  className="plr-concern-card"
-                  onClick={(event) =>
-                    handleConcernClick(event, "Past Life Regression")
-                  }
-                >
-                  <span className="plr-concern-icon" aria-hidden="true">{concern.icon}</span>
-                  <div className="plr-concern-name">{concern.name}</div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
 
         <div className="service-page-actions">
           <a
