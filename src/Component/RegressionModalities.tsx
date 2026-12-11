@@ -7,30 +7,31 @@ const modalities = [
 ] as const;
 
 export default function RegressionModalities() {
-  const [active, setActive] = useState<"plr" | "womb" | "age">("plr");
+  const [active, setActive] = useState<"plr" | "womb" | "age" | null>(null);
   return (
     <section className="ssf-regression-modalities" aria-labelledby="ssf-regression-heading">
       <style>{`
-        .ssf-regression-modalities { max-width: 1200px; margin: 48px auto; padding: 32px 24px; background: #f8f6ef; border: 1px solid #d6c8a6; border-radius: 18px; color: #35463b; box-sizing: border-box; }
+        .ssf-regression-modalities { max-width: 1200px; margin: 28px auto 0; padding: 32px 24px; background: #f8f6ef; border: 1px solid #d6c8a6; border-radius: 18px; color: #35463b; box-sizing: border-box; }
         .ssf-regression-modalities h2 { text-align: center; color: #164632; margin: 0 0 24px; font-size: clamp(24px, 3vw, 34px); }
-        .ssf-regression-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+        .ssf-regression-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 0; }
         .ssf-regression-tabs button { font: inherit; font-weight: 600; cursor: pointer; padding: 18px 12px; min-height: 60px; border: 1px solid #b8a477; border-radius: 10px; background: white; color: #164632; }
-        .ssf-regression-tabs button[aria-pressed="true"] { background: #164632; color: white; }
+        .ssf-regression-tabs button[aria-expanded="true"] { background: #164632; color: white; }
         .ssf-regression-tabs button:focus-visible { outline: 3px solid #967637; outline-offset: 3px; }
-        .ssf-regression-panel { background: white; border: 1px solid #d6c8a6; border-radius: 12px; padding: clamp(18px,4vw,36px); line-height: 1.75; overflow-wrap: anywhere; }
+        .ssf-regression-panel[hidden] { display: none; }
+        .ssf-regression-panel { margin-top: 20px; background: white; border: 1px solid #d6c8a6; border-radius: 12px; padding: clamp(18px,4vw,36px); line-height: 1.75; overflow-wrap: anywhere; }
         .ssf-regression-panel h3 { color: #164632; font-size: clamp(22px,3vw,30px); margin: 0 0 8px; }
         .ssf-regression-panel h4 { color: #164632; font-size: 20px; margin: 24px 0 8px; }
         .ssf-regression-panel p { margin: 0 0 16px; color: #35463b; }
         .ssf-regression-panel .ssf-regression-tagline { color: #806326; font-style: italic; }
         .ssf-regression-panel ul { padding-left: 24px; margin: 8px 0 20px; }
         .ssf-regression-panel .ssf-regression-focus { background: #eaf0e6; padding: 16px; border-radius: 8px; margin: 20px 0; }
-        @media(max-width:600px) { .ssf-regression-modalities { margin: 24px 12px; padding: 18px 12px; } .ssf-regression-tabs { grid-template-columns: 1fr; gap: 8px; } .ssf-regression-tabs button { min-height: 48px; padding: 12px; } }
+        @media(max-width:600px) { .ssf-regression-modalities { margin: 20px 12px 0; padding: 18px 12px; } .ssf-regression-tabs { grid-template-columns: 1fr; gap: 8px; } .ssf-regression-tabs button { min-height: 48px; padding: 12px; } }
       `}</style>
       <h2 id="ssf-regression-heading">Explore Our Regression Modalities</h2>
       <div className="ssf-regression-tabs" role="group" aria-label="Regression modalities">
-        {modalities.map(item => <button key={item.id} type="button" aria-pressed={active === item.id} aria-controls="ssf-regression-panel" onClick={() => setActive(item.id)}>{item.label}</button>)}
+        {modalities.map(item => <button key={item.id} type="button" aria-expanded={active === item.id} aria-controls="ssf-regression-panel" onClick={() => setActive(previous => previous === item.id ? null : item.id)}>{item.label} <span aria-hidden="true">{active === item.id ? "−" : "+"}</span></button>)}
       </div>
-      <div className="ssf-regression-panel" id="ssf-regression-panel" aria-live="polite">
+      <div className="ssf-regression-panel" id="ssf-regression-panel" hidden={active === null} aria-live="polite">
         {active === "plr" && <>
           <h3>Past Life Regression (PLR)</h3>
           <p className="ssf-regression-tagline">Exploring beyond the present life. Understanding the patterns within.</p>
@@ -85,4 +86,3 @@ export default function RegressionModalities() {
     </section>
   );
 }
-
