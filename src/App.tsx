@@ -1,4 +1,7 @@
+
 import { useEffect, useState } from "react";
+
+import { LanguageProvider } from "./Component/LanguageContext.tsx";
 
 import Navbar from "./Component/Navbar.tsx";
 import Hero from "./Component/Hero.tsx";
@@ -57,7 +60,7 @@ const pageSEO: Record<string, { title: string; description: string }> = {
   },
 };
 
-export default function App() {
+function AppContent() {
   const [currentPath, setCurrentPath] = useState(
     window.location.pathname
   );
@@ -78,12 +81,16 @@ export default function App() {
     const seo = pageSEO[currentPath] || homepageSEO;
     document.title = seo.title;
 
-    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    let description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]'
+    );
+
     if (!description) {
       description = document.createElement("meta");
       description.name = "description";
       document.head.appendChild(description);
     }
+
     description.content = seo.description;
   }, [currentPath]);
 
@@ -129,5 +136,13 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }
