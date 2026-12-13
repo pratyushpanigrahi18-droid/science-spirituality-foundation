@@ -45,7 +45,7 @@ Thank you.`;
     <section id="contact" className="contact-section">
       <div className="contact-container">
         <div className="contact-content">
-          <p className="section-tag">CONTACT US</p>
+          <p className="section-tag">BOOK YOUR FREE CONSULTATION</p>
 
           <h2>
             Let's Connect &<span> Begin Your Journey</span>
