@@ -636,7 +636,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
       {isReiki ? (
         <section className="reiki-service-hero">
           <img
-            src="/reiki-hero-final.webp"
+            src="/reiki-session.webp"
             alt="Reiki Healing"
             className="reiki-service-image"
           />
