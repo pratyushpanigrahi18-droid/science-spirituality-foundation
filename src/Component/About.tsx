@@ -1,7 +1,76 @@
+import React, { useEffect, useRef, useState } from "react";
 
-import React from "react";
+const sessionStats = [
+  { value: 50, label: "PLR & Regression Sessions" },
+  { value: 60, label: "Reiki Sessions" },
+  { value: 10, label: "Countries Reached" },
+];
 
 const About: React.FC = () => {
+  const statsRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const section = statsRef.current;
+    if (!section) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window)) {
+      setProgress(1);
+      return;
+    }
+
+    let frame = 0;
+    let started = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (started || !entries.some((entry) => entry.isIntersecting)) return;
+        started = true;
+        observer.disconnect();
+
+        const start = performance.now();
+        const duration = 1300;
+        const tick = (now: number) => {
+          const elapsed = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - elapsed, 3);
+          setProgress(elapsed === 1 ? 1 : eased);
+          if (elapsed < 1) frame = window.requestAnimationFrame(tick);
+        };
+
+        frame = window.requestAnimationFrame(tick);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const tiltPortrait = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      event.pointerType !== "mouse" ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const wrapper = event.currentTarget;
+    const rect = wrapper.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    wrapper.style.setProperty("--ssf-portrait-x", `${-y * 9}deg`);
+    wrapper.style.setProperty("--ssf-portrait-y", `${x * 9}deg`);
+  };
+
+  const resetPortrait = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.removeProperty("--ssf-portrait-x");
+    event.currentTarget.style.removeProperty("--ssf-portrait-y");
+  };
+
   return (
     <>
       <style>{`
@@ -87,6 +156,78 @@ const About: React.FC = () => {
           transform: translateY(-2px);
         }
 
+        /* Session counters */
+        .ssf-about-redesign .ssf-case-stats {
+          width: 100%;
+          margin: 0 auto 80px;
+          padding: clamp(25px, 4vw, 45px);
+          box-sizing: border-box;
+          background: #173f2a;
+          border: 1px solid #244f38;
+          border-radius: 12px;
+          color: #fff;
+          box-shadow: 0 10px 28px rgba(13, 47, 32, 0.12);
+        }
+
+        .ssf-about-redesign .ssf-case-stats-heading {
+          margin: 0 0 26px;
+          color: #fff;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(27px, 3.2vw, 40px);
+          font-weight: 500;
+          line-height: 1.25;
+          text-align: center;
+        }
+
+        .ssf-about-redesign .ssf-case-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0;
+        }
+
+        .ssf-about-redesign .ssf-case-item {
+          min-width: 0;
+          padding: 6px 18px;
+          text-align: center;
+        }
+
+        .ssf-about-redesign .ssf-case-item + .ssf-case-item {
+          border-left: 1px solid rgba(223, 189, 128, 0.36);
+        }
+
+        .ssf-about-redesign .ssf-case-number {
+          display: block;
+          margin: 0 0 8px;
+          color: #dfbd80;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(40px, 5vw, 68px);
+          font-variant-numeric: tabular-nums;
+          font-weight: 600;
+          line-height: 1.1;
+          white-space: nowrap;
+        }
+
+        .ssf-about-redesign .ssf-case-label {
+          display: block;
+          color: #f5f2e9;
+          font-size: clamp(14px, 1.6vw, 17px);
+          font-weight: 500;
+          line-height: 1.5;
+          overflow-wrap: break-word;
+        }
+
+        .ssf-about-redesign .ssf-case-sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+
         /* Founder profile layout */
 
         .ssf-about-redesign .founder-profile {
@@ -103,6 +244,28 @@ const About: React.FC = () => {
           max-width: 420px;
           align-self: start;
           margin: 0;
+          padding: 7px 8px 14px;
+          box-sizing: border-box;
+          perspective: 1000px;
+          --ssf-portrait-x: 0deg;
+          --ssf-portrait-y: 0deg;
+        }
+
+        .ssf-about-redesign .ssf-founder-portrait {
+          position: relative;
+          isolation: isolate;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 7px;
+          border: 1px solid #c5a86a;
+          border-radius: 16px;
+          background: #173f2a;
+          box-shadow: 7px 9px 0 #c8b17a,
+                      12px 16px 0 rgba(23, 63, 42, 0.12),
+                      0 14px 30px rgba(13, 47, 32, 0.19);
+          transform: rotateX(var(--ssf-portrait-x)) rotateY(var(--ssf-portrait-y));
+          transform-style: preserve-3d;
+          transition: transform 180ms ease-out;
         }
 
         .ssf-about-redesign .founder-image {
@@ -112,8 +275,14 @@ const About: React.FC = () => {
           max-width: 100%;
           object-fit: contain;
           object-position: center top;
-          border-radius: 12px;
-          box-shadow: 0 12px 30px rgba(13, 47, 32, 0.10);
+          border-radius: 10px;
+        }
+
+        @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+          .ssf-about-redesign .ssf-founder-portrait {
+            transform: none;
+            transition: none;
+          }
         }
 
         .ssf-about-redesign .founder-profile-content {
@@ -264,6 +433,53 @@ const About: React.FC = () => {
           }
         }
 
+        @media (max-width: 650px) {
+          .ssf-about-redesign .ssf-case-stats {
+            margin-bottom: 52px;
+            padding: 23px 16px;
+          }
+
+          .ssf-about-redesign .ssf-case-stats-heading {
+            margin-bottom: 16px;
+            font-size: 27px;
+          }
+
+          .ssf-about-redesign .ssf-case-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .ssf-about-redesign .ssf-case-item {
+            display: grid;
+            grid-template-columns: 92px minmax(0, 1fr);
+            align-items: center;
+            gap: 15px;
+            padding: 14px 5px;
+            text-align: left;
+          }
+
+          .ssf-about-redesign .ssf-case-item + .ssf-case-item {
+            border-left: 0;
+            border-top: 1px solid rgba(223, 189, 128, 0.28);
+          }
+
+          .ssf-about-redesign .ssf-case-number {
+            margin: 0;
+            font-size: 39px;
+          }
+
+          .ssf-about-redesign .ssf-case-label {
+            font-size: 15px;
+          }
+
+          .ssf-about-redesign .ssf-founder-portrait {
+            transform: none;
+            transition: none;
+            box-shadow: 5px 6px 0 #c8b17a,
+                        8px 10px 0 rgba(23, 63, 42, 0.12),
+                        0 10px 22px rgba(13, 47, 32, 0.15);
+          }
+        }
+
         @media (max-width: 600px) {
           .ssf-about-redesign {
             padding: 42px 15px;
@@ -347,15 +563,47 @@ const About: React.FC = () => {
             </div>
           </div>
 
+          {/* SESSION COUNTERS */}
+          <section
+            className="ssf-case-stats"
+            ref={statsRef}
+            aria-labelledby="ssf-case-stats-heading"
+          >
+            <h2 id="ssf-case-stats-heading" className="ssf-case-stats-heading">
+              Our Journey in Numbers
+            </h2>
+
+            <div className="ssf-case-grid">
+              {sessionStats.map((stat) => (
+                <div className="ssf-case-item" key={stat.label}>
+                  <span className="ssf-case-number" aria-hidden="true">
+                    {Math.round(stat.value * progress)}+
+                  </span>
+                  <span className="ssf-case-label">
+                    <span className="ssf-case-sr-only">{stat.value}+ </span>
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* FOUNDER PROFILE */}
 
           <div className="founder-profile">
-            <div className="founder-image-wrapper">
-              <img
-                src={`${process.env.PUBLIC_URL}/founder-photo-website.jpg`}
-                alt="Pratyush Kumar Panigrahi - Founder, Science & Spirituality Foundation"
-                className="founder-image"
-              />
+            <div
+              className="founder-image-wrapper"
+              onPointerMove={tiltPortrait}
+              onPointerLeave={resetPortrait}
+              onPointerCancel={resetPortrait}
+            >
+              <div className="ssf-founder-portrait">
+                <img
+                  src={`${process.env.PUBLIC_URL}/founder-photo-website.jpg`}
+                  alt="Pratyush Kumar Panigrahi - Founder, Science & Spirituality Foundation"
+                  className="founder-image"
+                />
+              </div>
             </div>
 
             <div className="founder-profile-content">
