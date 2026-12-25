@@ -31,11 +31,23 @@ const galleryItems = [
   },
 ];
 
+const reikiCertificate = {
+  image: "/reiki-master-certificate.webp",
+  title: "Master Reiki Healer Certificate",
+  alt: "Master Reiki Healer certificate issued to Pratyush Kumar Panigrahi by Reiki Healing Foundation, Delhi",
+  width: 1489,
+  height: 1056,
+};
+
 const PhotoGallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const activeItem =
-    selectedImage === null ? null : galleryItems[selectedImage];
+    selectedImage === null
+      ? null
+      : selectedImage === galleryItems.length
+      ? reikiCertificate
+      : galleryItems[selectedImage];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -184,6 +196,118 @@ const PhotoGallery: React.FC = () => {
         }
 
         /* Four session photographs */
+        /* Reiki Master certificate */
+        .ssf-gallery-v2 .ssf-reiki-certificate {
+          display: grid;
+          grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+          align-items: center;
+          gap: clamp(24px, 4vw, 55px);
+          width: 100%;
+          margin: 32px 0 0;
+          padding: clamp(20px, 3vw, 38px);
+          border: 1px solid rgba(23, 63, 42, 0.14);
+          border-radius: 18px;
+          background: #fff;
+          box-shadow: 0 8px 24px rgba(13, 47, 32, 0.06);
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-certificate-button {
+          display: block;
+          min-width: 0;
+          width: 100%;
+          padding: 0;
+          margin: 0;
+          background: #faf8f2;
+          border: 1px solid #e2d8c4;
+          border-radius: 10px;
+          overflow: hidden;
+          cursor: zoom-in;
+          text-align: center;
+          color: #173d2c;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-certificate-button:focus-visible {
+          outline: 3px solid #b89a5a;
+          outline-offset: 3px;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-certificate-button img {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-width: 100%;
+          object-fit: contain;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-view {
+          display: block;
+          padding: 11px 12px;
+          color: #173d2c;
+          font-weight: 600;
+          font-size: 14px;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-copy {
+          min-width: 0;
+          padding: 8px 0;
+          overflow-wrap: break-word;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-copy h2 {
+          margin: 0 0 13px;
+          color: #173d2c;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(29px, 3.3vw, 45px);
+          font-weight: 500;
+          line-height: 1.2;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-issuer {
+          margin: 0 0 12px;
+          color: #80652f;
+          font-size: clamp(16px, 1.7vw, 20px);
+          font-weight: 700;
+          line-height: 1.5;
+        }
+
+        .ssf-gallery-v2 .ssf-reiki-description {
+          margin: 0;
+          color: #55645a;
+          font-size: 16px;
+          line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+          .ssf-gallery-v2 .ssf-reiki-certificate {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+          }
+
+          .ssf-gallery-v2 .ssf-reiki-copy {
+            padding: 0 0 5px;
+          }
+        }
+
+        @media (max-width: 760px) {
+          .ssf-gallery-v2 .ssf-reiki-certificate {
+            margin-top: 24px;
+            padding: 13px;
+            border-radius: 13px;
+          }
+
+          .ssf-gallery-v2 .ssf-reiki-copy {
+            padding: 5px 4px 10px;
+          }
+
+          .ssf-gallery-v2 .ssf-reiki-copy h2 {
+            font-size: 29px;
+          }
+
+          .ssf-gallery-v2 .ssf-reiki-description {
+            font-size: 15px;
+          }
+        }
+
         .ssf-gallery-v2 .ssf-session-section {
           margin-top: 58px;
         }
@@ -609,6 +733,36 @@ const PhotoGallery: React.FC = () => {
                 Recognised Training Institute
               </p>
             </div>
+          </div>
+        </section>
+
+        <section
+          className="ssf-reiki-certificate"
+          aria-labelledby="ssf-reiki-certificate-heading"
+        >
+          <button
+            type="button"
+            className="ssf-reiki-certificate-button"
+            onClick={() => setSelectedImage(galleryItems.length)}
+            aria-label="Enlarge Master Reiki Healer certificate"
+          >
+            <img
+              src={reikiCertificate.image}
+              alt={reikiCertificate.alt}
+              width={reikiCertificate.width}
+              height={reikiCertificate.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="ssf-reiki-view">View certificate +</span>
+          </button>
+
+          <div className="ssf-reiki-copy">
+            <h2 id="ssf-reiki-certificate-heading">Master Reiki Healer</h2>
+            <p className="ssf-reiki-issuer">Reiki Healing Foundation, Delhi</p>
+            <p className="ssf-reiki-description">
+              Certified in the 3rd Level of the Reiki Healing System.
+            </p>
           </div>
         </section>
 
