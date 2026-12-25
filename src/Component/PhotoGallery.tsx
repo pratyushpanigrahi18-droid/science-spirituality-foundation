@@ -75,14 +75,14 @@ const PhotoGallery: React.FC = () => {
         }
 
         .ssf-gallery-v2 .ssf-gallery-wrap {
-          width: min(calc(100% - 48px), 1120px);
+          width: min(calc(100% - 80px), 1500px);
           margin: 0 auto;
         }
 
         /* Compact training and recognition section */
         .ssf-gallery-v2 .ssf-training-panel {
           display: grid;
-          grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+          grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
           align-items: stretch;
           border-radius: 18px;
           overflow: hidden;
@@ -93,7 +93,7 @@ const PhotoGallery: React.FC = () => {
         .ssf-gallery-v2 .ssf-training-photo {
           position: relative;
           min-width: 0;
-          aspect-ratio: 1.08 / 1;
+          aspect-ratio: 1 / 1;
           background: #e9e2d5;
           overflow: hidden;
         }
@@ -114,7 +114,7 @@ const PhotoGallery: React.FC = () => {
           justify-content: center;
           min-width: 0;
           background: #173d2c;
-          padding: clamp(26px, 4vw, 54px);
+          padding: clamp(30px, 4vw, 64px);
           color: #ffffff;
         }
 
@@ -132,7 +132,7 @@ const PhotoGallery: React.FC = () => {
           margin: 0 0 18px;
           color: #ffffff;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(30px, 3.3vw, 47px);
+          font-size: clamp(30px, 3.2vw, 49px);
           font-weight: 500;
           line-height: 1.15;
           letter-spacing: -0.5px;
@@ -146,8 +146,15 @@ const PhotoGallery: React.FC = () => {
         .ssf-gallery-v2 .ssf-training-description {
           margin: 0 0 24px;
           color: #f5f2e9;
-          font-size: 15px;
+          font-size: 17px;
           line-height: 1.75;
+        }
+
+        .ssf-gallery-v2 .ssf-recognition-label {
+          margin: 0 0 13px;
+          color: #f5f2e9;
+          font-size: 14px;
+          font-weight: 600;
         }
 
         .ssf-gallery-v2 .ssf-recognition {
@@ -206,8 +213,8 @@ const PhotoGallery: React.FC = () => {
         .ssf-gallery-v2 .ssf-session-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 25px;
-          max-width: 1000px;
+          gap: 28px;
+          max-width: 1500px;
           margin: 0 auto;
         }
 
@@ -245,6 +252,7 @@ const PhotoGallery: React.FC = () => {
           display: block;
           width: 100%;
           aspect-ratio: 1.12 / 1;
+          max-height: 560px;
           background: #eeece5;
           overflow: hidden;
         }
@@ -375,6 +383,10 @@ const PhotoGallery: React.FC = () => {
         }
 
         @media (max-width: 800px) {
+          .ssf-gallery-v2 .ssf-gallery-wrap {
+            width: calc(100% - 40px);
+          }
+
           .ssf-gallery-v2 .ssf-training-panel {
             grid-template-columns: minmax(0, 1fr);
           }
@@ -480,13 +492,17 @@ const PhotoGallery: React.FC = () => {
             </p>
 
             <h1>
-              A Journey of <span>Learning &amp; Healing</span>
+              Professional Training at <span>Soul Consciousness Lab</span>
             </h1>
 
             <p className="ssf-training-description">
-              Professional training completed through Soul Consciousness
-              Lab (SCL) in Past Life Regression (PLR), Womb Regression
-              and Age Regression.
+              Pratyush Kumar Panigrahi completed his professional training
+              in Past Life Regression (PLR), Womb Regression and Age Regression
+              through Soul Consciousness Lab (SCL).
+            </p>
+
+            <p className="ssf-recognition-label">
+              Soul Consciousness Lab (SCL) is:
             </p>
 
             <div className="ssf-recognition">
@@ -496,7 +512,7 @@ const PhotoGallery: React.FC = () => {
               </p>
               <p>
                 <strong>IPHM UK</strong>
-                Accredited Training
+                Recognised Training Institute
               </p>
             </div>
           </div>
