@@ -1,557 +1,581 @@
-
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const galleryItems = [
   {
-    image: "/gallery-calm-therapy-room.webp",
-    title: "A Calm Space for Inner Exploration",
-    category: "PLR & Guided Sessions",
+    image: "/ssf-inperson-session-01.webp",
+    title: "In-Person Regression Session",
+    alt: "Practitioner seated beside a reclining participant during a guided session",
+    width: 863,
+    height: 950,
   },
   {
-    image: "/gallery-guided-relaxation-final.webp",
-    title: "Guided Past Life Regression",
-    category: "PLR Session",
+    image: "/ssf-inperson-session-02.webp",
+    title: "Individual Guided Regression",
+    alt: "Practitioner guiding a participant seated in a reclining chair",
+    width: 713,
+    height: 950,
   },
   {
-    image: "/gallery-session-29-oct.webp",
-    title: "Exploring Early Life Experiences",
-    category: "Womb & Age Regression",
+    image: "/ssf-online-session-01-blurred.webp",
+    title: "Online Guided Regression",
+    alt: "Online guided session with the participant's face blurred for privacy",
+    width: 1400,
+    height: 613,
   },
   {
-    image: "/gallery-online-session.webp",
-    title: "Online Guided Regression Session",
-    category: "Online PLR Session",
-  },
-  {
-    image: "/gallery-individual-guidance-final.webp",
-    title: "Individual Regression Experience",
-    category: "Personalised PLR Session",
-  },
-  {
-    image: "/gallery-session-30-oct.webp",
-    title: "A Journey of Inner Exploration",
-    category: "Womb & Age Regression",
+    image: "/ssf-online-session-02-blurred.webp",
+    title: "Individual Online Session",
+    alt: "Remote guided session with a participant resting and their face blurred",
+    width: 1400,
+    height: 595,
   },
 ];
 
 const PhotoGallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activeItem =
+    selectedImage === null ? null : galleryItems[selectedImage];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (selectedImage !== null && !dialog.open) {
+      dialog.showModal();
+    } else if (selectedImage === null && dialog.open) {
+      dialog.close();
+    }
+
+    if (selectedImage !== null) {
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = previousOverflow;
+      };
+    }
+  }, [selectedImage]);
+
+  const closeImage = () => setSelectedImage(null);
 
   return (
-    <main className="photo-gallery-page">
+    <main className="ssf-gallery-v2">
       <style>{`
-        .photo-gallery-page {
+        .ssf-gallery-v2 {
           width: 100%;
-          overflow: hidden;
-          background: #faf9f5;
+          background: #faf8f2;
+          color: #26352c;
+          padding: 36px 0 72px;
         }
 
-        /* TWO-COLUMN PROFESSIONAL HERO */
-
-        .photo-gallery-page .gallery-hero {
-          width: 100%;
-          min-height: 650px;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          background: #173d2c;
-          overflow: hidden;
+        .ssf-gallery-v2 *,
+        .ssf-gallery-v2 *::before,
+        .ssf-gallery-v2 *::after {
+          box-sizing: border-box;
         }
 
-        /* LEFT: ORIGINAL CERTIFICATE PHOTOGRAPH */
-
-        .photo-gallery-page .gallery-hero-image {
-          position: relative;
-          min-width: 0;
-          min-height: 650px;
-          background: #e8dfd1;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-        }
-
-        .photo-gallery-page .gallery-hero-image img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          min-height: 650px;
-          object-fit: cover;
-          object-position: center center;
-          filter: brightness(1.10) contrast(1.03);
-        }
-
-        /* RIGHT: WEBSITE THEME TEXT PANEL */
-
-        .photo-gallery-page .gallery-hero-content {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: 75px clamp(35px, 5vw, 85px);
-          background: #173d2c;
-          color: #fff;
-        }
-
-        .photo-gallery-page .gallery-hero-eyebrow {
-          margin: 0 0 25px;
-          color: #dfbd80;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-        }
-
-        .photo-gallery-page .gallery-hero-content h1 {
-          margin: 0 0 27px;
-          color: #fff;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(38px, 4vw, 59px);
-          font-weight: 500;
-          line-height: 1.15;
-        }
-
-        .photo-gallery-page .gallery-hero-content h1 span {
-          color: #dfbd80;
-        }
-
-        .photo-gallery-page .gallery-hero-description {
-          max-width: 540px;
-          margin: 0 0 38px;
-          color: #f0eee5;
-          font-size: 16px;
-          line-height: 1.9;
-        }
-
-        .photo-gallery-page .gallery-recognition {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 30px;
-          padding-top: 27px;
-          border-top: 1px solid rgba(255,255,255,0.3);
-        }
-
-        .photo-gallery-page .gallery-recognition p {
-          margin: 0;
-          color: #dfbd80;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 21px;
-          line-height: 1.5;
-        }
-
-        .photo-gallery-page .gallery-recognition strong {
-          display: block;
-          margin-bottom: 6px;
-          color: #fff;
-          font-family: Arial, sans-serif;
-          font-size: 13px;
-          font-weight: 700;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-        }
-
-        /* GALLERY INTRODUCTION */
-
-        .photo-gallery-page .photo-gallery-section {
-          width: 100%;
-          padding: 90px 5%;
-          background: #faf9f5;
-        }
-
-        .photo-gallery-page .photo-gallery-container {
-          width: min(100%, 1350px);
+        .ssf-gallery-v2 .ssf-gallery-wrap {
+          width: min(calc(100% - 48px), 1120px);
           margin: 0 auto;
         }
 
-        .photo-gallery-page .photo-gallery-intro {
-          max-width: 800px;
-          margin: 0 auto 55px;
-          text-align: center;
-        }
-
-        .photo-gallery-page .photo-gallery-intro .section-tag {
-          margin: 0 0 15px;
-          color: #a88748;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 2px;
-        }
-
-        .photo-gallery-page .photo-gallery-intro h2 {
-          margin: 0 0 17px;
-          color: #193d2b;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(32px, 3.5vw, 45px);
-          font-weight: 500;
-          line-height: 1.25;
-        }
-
-        .photo-gallery-page .photo-gallery-intro h2 span {
-          color: #a88748;
-        }
-
-        .photo-gallery-page .photo-gallery-intro > p:last-child {
-          margin: 0;
-          color: #6b716b;
-          font-size: 15px;
-          line-height: 1.8;
-        }
-
-        /* GALLERY GRID */
-
-        .photo-gallery-page .photo-gallery-grid {
+        /* Compact training and recognition section */
+        .ssf-gallery-v2 .ssf-training-panel {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 32px;
+          grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+          align-items: stretch;
+          border-radius: 18px;
+          overflow: hidden;
+          background: #173d2c;
+          box-shadow: 0 12px 34px rgba(13, 47, 32, 0.12);
         }
 
-        .photo-gallery-page .photo-gallery-card {
+        .ssf-gallery-v2 .ssf-training-photo {
           position: relative;
           min-width: 0;
-          height: 470px;
+          aspect-ratio: 1.08 / 1;
+          background: #e9e2d5;
           overflow: hidden;
-          border-radius: 15px;
-          background: #e8e5dc;
-          box-shadow: 0 9px 30px rgba(24, 39, 31, 0.12);
         }
 
-        .photo-gallery-page .photo-gallery-image-button {
-          position: relative;
+        .ssf-gallery-v2 .ssf-training-photo img {
+          position: absolute;
+          inset: 0;
           display: block;
           width: 100%;
           height: 100%;
-          padding: 0;
+          object-fit: contain;
+          object-position: center;
+        }
+
+        .ssf-gallery-v2 .ssf-training-copy {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+          background: #173d2c;
+          padding: clamp(26px, 4vw, 54px);
+          color: #ffffff;
+        }
+
+        .ssf-gallery-v2 .ssf-training-eyebrow {
+          margin: 0 0 15px;
+          color: #dfbd80;
+          font-size: 11px;
+          font-weight: 700;
+          line-height: 1.6;
+          letter-spacing: 1.8px;
+          text-transform: uppercase;
+        }
+
+        .ssf-gallery-v2 .ssf-training-copy h1 {
+          margin: 0 0 18px;
+          color: #ffffff;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(30px, 3.3vw, 47px);
+          font-weight: 500;
+          line-height: 1.15;
+          letter-spacing: -0.5px;
+          overflow-wrap: anywhere;
+        }
+
+        .ssf-gallery-v2 .ssf-training-copy h1 span {
+          color: #dfbd80;
+        }
+
+        .ssf-gallery-v2 .ssf-training-description {
+          margin: 0 0 24px;
+          color: #f5f2e9;
+          font-size: 15px;
+          line-height: 1.75;
+        }
+
+        .ssf-gallery-v2 .ssf-recognition {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+          padding-top: 20px;
+          border-top: 1px solid rgba(223, 189, 128, 0.36);
+        }
+
+        .ssf-gallery-v2 .ssf-recognition p {
+          margin: 0;
+          color: #dfbd80;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 18px;
+          line-height: 1.45;
+        }
+
+        .ssf-gallery-v2 .ssf-recognition strong {
+          display: block;
+          margin-bottom: 4px;
+          color: #ffffff;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+        }
+
+        /* Four session photographs */
+        .ssf-gallery-v2 .ssf-session-section {
+          margin-top: 58px;
+        }
+
+        .ssf-gallery-v2 .ssf-session-intro {
+          max-width: 650px;
+          margin: 0 auto 30px;
+          text-align: center;
+        }
+
+        .ssf-gallery-v2 .ssf-session-intro h2 {
+          margin: 0;
+          color: #173d2c;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(29px, 3.4vw, 42px);
+          font-weight: 500;
+          line-height: 1.2;
+        }
+
+        .ssf-gallery-v2 .ssf-session-intro p {
+          margin: 12px 0 0;
+          color: #55645a;
+          font-size: 15px;
+          line-height: 1.65;
+        }
+
+        .ssf-gallery-v2 .ssf-session-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 25px;
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+
+        .ssf-gallery-v2 .ssf-session-card {
+          min-width: 0;
+          margin: 0;
           overflow: hidden;
+          border: 1px solid #e2e4dc;
+          border-radius: 14px;
+          background: #ffffff;
+          box-shadow: 0 7px 22px rgba(13, 47, 32, 0.06);
+        }
+
+        .ssf-gallery-v2 .ssf-session-button {
+          display: block;
+          width: 100%;
+          padding: 0;
+          margin: 0;
           border: 0;
+          border-radius: 0;
           background: transparent;
+          color: inherit;
           cursor: zoom-in;
           text-align: left;
         }
 
-        .photo-gallery-page .photo-gallery-image-button img {
+        .ssf-gallery-v2 .ssf-session-button:focus-visible,
+        .ssf-gallery-v2 .ssf-lightbox-close:focus-visible {
+          outline: 3px solid #b89a5a;
+          outline-offset: -4px;
+        }
+
+        .ssf-gallery-v2 .ssf-session-media {
+          position: relative;
+          display: block;
+          width: 100%;
+          aspect-ratio: 1.12 / 1;
+          background: #eeece5;
+          overflow: hidden;
+        }
+
+        .ssf-gallery-v2 .ssf-session-card.is-online .ssf-session-media {
+          aspect-ratio: 2.2 / 1;
+          background: #18271e;
+        }
+
+        .ssf-gallery-v2 .ssf-session-media img {
           display: block;
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           object-position: center;
-          transition: transform 0.55s ease;
         }
 
-        .photo-gallery-page .photo-gallery-card:hover
-        .photo-gallery-image-button img {
-          transform: scale(1.045);
-        }
-
-        .photo-gallery-page .photo-gallery-card-overlay {
-          position: absolute;
-          inset: 0;
+        .ssf-gallery-v2 .ssf-session-caption {
           display: flex;
-          flex-direction: column;
-          justify-content: flex-end;
-          padding: 35px 30px;
-          background: linear-gradient(
-            to top,
-            rgba(9, 27, 18, 0.88) 0%,
-            rgba(9, 27, 18, 0.42) 38%,
-            transparent 78%
-          );
-          pointer-events: none;
+          align-items: center;
+          justify-content: space-between;
+          min-width: 0;
+          min-height: 90px;
+          gap: 10px;
+          padding: 17px 21px;
         }
 
-        .photo-gallery-page .photo-gallery-card-overlay span {
-          margin-bottom: 10px;
-          color: #e0c28b;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-        }
-
-        .photo-gallery-page .photo-gallery-card-overlay h3 {
-          max-width: 450px;
-          margin: 0;
-          color: #fff;
+        .ssf-gallery-v2 .ssf-session-title {
+          display: block;
+          min-width: 0;
+          color: #173d2c;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 27px;
-          font-weight: 500;
+          font-size: clamp(18px, 2vw, 23px);
           line-height: 1.35;
+          overflow-wrap: anywhere;
         }
 
-        /* LIGHTBOX */
+        .ssf-gallery-v2 .ssf-enlarge {
+          display: grid;
+          place-items: center;
+          flex: 0 0 34px;
+          height: 34px;
+          border: 1px solid rgba(23, 63, 42, 0.19);
+          border-radius: 50%;
+          color: #173d2c;
+          font-size: 22px;
+          line-height: 1;
+          transition: background 160ms ease, color 160ms ease;
+        }
 
-        .photo-gallery-page .photo-gallery-lightbox {
+        .ssf-gallery-v2 .ssf-session-button:hover .ssf-enlarge {
+          background: #173d2c;
+          color: #ffffff;
+        }
+
+        /* Accessible native image lightbox */
+        .ssf-gallery-v2 .ssf-gallery-dialog {
           position: fixed;
           inset: 0;
-          z-index: 9999;
+          width: min(calc(100% - 32px), 1150px);
+          max-width: none;
+          max-height: calc(100vh - 32px);
+          margin: auto;
+          padding: 16px;
+          overflow: auto;
+          border: 0;
+          border-radius: 14px;
+          background: #102a1d;
+          color: #ffffff;
+        }
+
+        .ssf-gallery-v2 .ssf-gallery-dialog::backdrop {
+          background: rgba(8, 18, 13, 0.92);
+        }
+
+        .ssf-gallery-v2 .ssf-lightbox-inner {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+        }
+
+        .ssf-gallery-v2 .ssf-lightbox-frame {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 25px;
-          background: rgba(8, 18, 13, 0.95);
+          min-width: 0;
+          width: 100%;
         }
 
-        .photo-gallery-page .photo-gallery-lightbox-content {
-          position: relative;
-          width: min(100%, 1150px);
-          max-height: 92vh;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .photo-gallery-page .photo-gallery-lightbox img {
+        .ssf-gallery-v2 .ssf-lightbox-frame img {
           display: block;
           max-width: 100%;
-          max-height: 78vh;
+          max-height: 75vh;
+          width: auto;
+          height: auto;
           object-fit: contain;
-          border-radius: 8px;
+          border-radius: 6px;
         }
 
-        .photo-gallery-page .photo-gallery-lightbox-caption {
-          padding: 18px 10px 0;
+        .ssf-gallery-v2 .ssf-lightbox-caption {
+          margin: 12px 0 0;
+          padding: 0 40px;
           color: #f0dfb9;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 22px;
+          font-size: 20px;
           text-align: center;
         }
 
-        .photo-gallery-page .photo-gallery-close {
+        .ssf-gallery-v2 .ssf-lightbox-close {
           position: absolute;
-          top: -18px;
-          right: -18px;
+          top: 5px;
+          right: 5px;
           z-index: 2;
-          width: 44px;
-          height: 44px;
-          border: 1px solid rgba(255,255,255,0.5);
+          display: grid;
+          place-items: center;
+          width: 42px;
+          height: 42px;
+          padding: 0;
+          border: 1px solid rgba(255, 255, 255, 0.55);
           border-radius: 50%;
-          background: #193d2b;
-          color: #fff;
+          background: #173d2c;
+          color: #ffffff;
           font-size: 27px;
+          line-height: 1;
           cursor: pointer;
         }
 
-        /* TABLET */
-
-        @media (max-width: 950px) {
-          .photo-gallery-page .gallery-hero {
-            min-height: 550px;
+        @media (max-width: 800px) {
+          .ssf-gallery-v2 .ssf-training-panel {
+            grid-template-columns: minmax(0, 1fr);
           }
 
-          .photo-gallery-page .gallery-hero-image,
-          .photo-gallery-page .gallery-hero-image img {
-            min-height: 550px;
+          .ssf-gallery-v2 .ssf-training-photo {
+            aspect-ratio: 4 / 3;
           }
 
-          .photo-gallery-page .gallery-hero-content {
-            padding: 45px 30px;
+          .ssf-gallery-v2 .ssf-training-copy {
+            padding: 30px;
           }
 
-          .photo-gallery-page .gallery-hero-content h1 {
-            font-size: clamp(32px, 4vw, 45px);
-          }
-
-          .photo-gallery-page .gallery-hero-description {
-            font-size: 14px;
-          }
-
-          .photo-gallery-page .gallery-recognition {
+          .ssf-gallery-v2 .ssf-session-grid {
             gap: 18px;
           }
 
-          .photo-gallery-page .gallery-recognition p {
-            font-size: 18px;
-          }
-
-          .photo-gallery-page .photo-gallery-card {
-            height: 400px;
+          .ssf-gallery-v2 .ssf-session-caption {
+            padding: 14px;
           }
         }
 
-        /* MOBILE */
-
-        @media (max-width: 650px) {
-          .photo-gallery-page .gallery-hero {
-            grid-template-columns: 1fr;
+        @media (max-width: 600px) {
+          .ssf-gallery-v2 {
+            padding: 20px 0 45px;
           }
 
-          .photo-gallery-page .gallery-hero-image {
-            min-height: 0;
-            height: auto;
-            aspect-ratio: 4 / 5;
+          .ssf-gallery-v2 .ssf-gallery-wrap {
+            width: calc(100% - 28px);
           }
 
-          .photo-gallery-page .gallery-hero-image img {
-            min-height: 0;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
+          .ssf-gallery-v2 .ssf-training-panel {
+            border-radius: 13px;
           }
 
-          .photo-gallery-page .gallery-hero-content {
-            padding: 45px 7%;
+          .ssf-gallery-v2 .ssf-training-photo {
+            aspect-ratio: 1 / 1;
           }
 
-          .photo-gallery-page .gallery-hero-content h1 {
-            font-size: 37px;
+          .ssf-gallery-v2 .ssf-training-copy {
+            padding: 25px 22px 30px;
           }
 
-          .photo-gallery-page .gallery-hero-description {
-            font-size: 14px;
+          .ssf-gallery-v2 .ssf-training-copy h1 {
+            font-size: 32px;
           }
 
-          .photo-gallery-page .gallery-recognition {
-            gap: 18px 25px;
+          .ssf-gallery-v2 .ssf-recognition {
+            gap: 12px;
           }
 
-          .photo-gallery-page .photo-gallery-section {
-            padding: 55px 5%;
+          .ssf-gallery-v2 .ssf-recognition p {
+            font-size: 16px;
           }
 
-          .photo-gallery-page .photo-gallery-intro {
-            margin-bottom: 35px;
+          .ssf-gallery-v2 .ssf-session-section {
+            margin-top: 40px;
           }
 
-          .photo-gallery-page .photo-gallery-grid {
-            grid-template-columns: 1fr;
-            gap: 25px;
+          .ssf-gallery-v2 .ssf-session-intro {
+            margin-bottom: 22px;
           }
 
-          .photo-gallery-page .photo-gallery-card {
-            height: 420px;
+          .ssf-gallery-v2 .ssf-session-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
           }
 
-          .photo-gallery-page .photo-gallery-card-overlay {
-            padding: 27px 23px;
+          .ssf-gallery-v2 .ssf-session-media {
+            aspect-ratio: 1 / 1;
           }
 
-          .photo-gallery-page .photo-gallery-card-overlay h3 {
-            font-size: 24px;
+          .ssf-gallery-v2 .ssf-session-caption {
+            min-height: 70px;
+            padding: 14px 16px;
           }
 
-          .photo-gallery-page .photo-gallery-lightbox {
-            padding: 16px;
+          .ssf-gallery-v2 .ssf-lightbox-caption {
+            padding: 0;
+            font-size: 17px;
           }
+        }
 
-          .photo-gallery-page .photo-gallery-lightbox img {
-            max-height: 70vh;
-          }
-
-          .photo-gallery-page .photo-gallery-close {
-            top: -12px;
-            right: -5px;
+        @media (prefers-reduced-motion: reduce) {
+          .ssf-gallery-v2 .ssf-enlarge {
+            transition: none;
           }
         }
       `}</style>
 
-      <section className="gallery-hero">
-        <div className="gallery-hero-image">
-          <img
-            src="/gallery-hero-certificate.webp"
-            alt="Pratyush receiving his professional training certificate with his trainer"
-            fetchPriority="high"
-          />
-        </div>
-
-        <div className="gallery-hero-content">
-          <p className="gallery-hero-eyebrow">
-            Professional Training & Recognition
-          </p>
-
-          <h1>
-            Professional Training
-            <br />
-            Completed Through <span>SCL</span>
-          </h1>
-
-          <p className="gallery-hero-description">
-            Professional learning and development in Past Life Regression
-            (PLR), Womb Regression and Age Regression.
-          </p>
-
-          <div className="gallery-recognition">
-            <p>
-              <strong>MNI USA</strong>
-              Career Partner
-            </p>
-
-            <p>
-              <strong>IPHM UK</strong>
-              Accredited Training
-            </p>
+      <div className="ssf-gallery-wrap">
+        <section className="ssf-training-panel" aria-label="Professional training and recognition">
+          <div className="ssf-training-photo">
+            <img
+              src="/gallery-hero-certificate.webp"
+              alt="Pratyush receiving his professional training certificate with his trainer"
+              loading="eager"
+            />
           </div>
-        </div>
-      </section>
 
-      <section className="photo-gallery-section">
-        <div className="photo-gallery-container">
-          <div className="photo-gallery-intro">
-            <p className="section-tag">SESSIONS & EXPERIENCES</p>
+          <div className="ssf-training-copy">
+            <p className="ssf-training-eyebrow">
+              Professional Training &amp; Recognition
+            </p>
 
-            <h2>
-              Moments from <span>Our Sessions</span>
-            </h2>
+            <h1>
+              A Journey of <span>Learning &amp; Healing</span>
+            </h1>
 
+            <p className="ssf-training-description">
+              Professional training completed through Soul Consciousness
+              Lab (SCL) in Past Life Regression (PLR), Womb Regression
+              and Age Regression.
+            </p>
+
+            <div className="ssf-recognition">
+              <p>
+                <strong>MNI USA</strong>
+                Career Partner
+              </p>
+              <p>
+                <strong>IPHM UK</strong>
+                Accredited Training
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="ssf-session-section" aria-labelledby="ssf-sessions-heading">
+          <div className="ssf-session-intro">
+            <h2 id="ssf-sessions-heading">Glimpses of Our Sessions</h2>
             <p>
-              Explore moments from Past Life Regression, Womb Regression
-              and Age Regression sessions at Science &amp; Spirituality
-              Foundation.
+              Moments from our in-person and online guided regression sessions.
             </p>
           </div>
 
-          <div className="photo-gallery-grid">
+          <div className="ssf-session-grid">
             {galleryItems.map((item, index) => (
-              <article className="photo-gallery-card" key={item.title}>
+              <article
+                key={item.image}
+                className={`ssf-session-card ${index >= 2 ? "is-online" : ""}`}
+              >
                 <button
                   type="button"
-                  className="photo-gallery-image-button"
+                  className="ssf-session-button"
                   onClick={() => setSelectedImage(index)}
-                  aria-label={`View ${item.title}`}
+                  aria-label={`Enlarge ${item.title}`}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                  />
+                  <span className="ssf-session-media">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
 
-                  <div className="photo-gallery-card-overlay">
-                    <span>{item.category}</span>
-                    <h3>{item.title}</h3>
-                  </div>
+                  <span className="ssf-session-caption">
+                    <span className="ssf-session-title">{item.title}</span>
+                    <span className="ssf-enlarge" aria-hidden="true">+</span>
+                  </span>
                 </button>
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {selectedImage !== null && (
-        <div
-          className="photo-gallery-lightbox"
-          onClick={() => setSelectedImage(null)}
-          role="presentation"
-        >
-          <div
-            className="photo-gallery-lightbox-content"
-            onClick={(event) => event.stopPropagation()}
-          >
+      <dialog
+        ref={dialogRef}
+        className="ssf-gallery-dialog"
+        aria-label={activeItem?.title || "Session photograph"}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeImage();
+        }}
+        onClose={closeImage}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeImage();
+        }}
+      >
+        {activeItem && (
+          <div className="ssf-lightbox-inner">
             <button
               type="button"
-              className="photo-gallery-close"
-              onClick={() => setSelectedImage(null)}
-              aria-label="Close image"
+              className="ssf-lightbox-close"
+              onClick={closeImage}
+              aria-label="Close photograph"
             >
               ×
             </button>
 
-            <img
-              src={galleryItems[selectedImage].image}
-              alt={galleryItems[selectedImage].title}
-            />
-
-            <div className="photo-gallery-lightbox-caption">
-              {galleryItems[selectedImage].title}
+            <div className="ssf-lightbox-frame">
+              <img src={activeItem.image} alt={activeItem.alt} />
             </div>
+
+            <p className="ssf-lightbox-caption">{activeItem.title}</p>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </main>
   );
 };
