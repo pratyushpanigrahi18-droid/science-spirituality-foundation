@@ -6,7 +6,6 @@ interface ServiceCardProps {
   link: string;
 }
 
-// Photo assets in public/. Each listed service uses the same card style.
 const servicePhotos: Record<string, string> = {
   "past life regression": "/plr-service-card.webp",
   "reiki healing": "/reiki-session.webp",
@@ -17,7 +16,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   description,
   link,
 }) => {
-  const photo = servicePhotos[title.trim().toLowerCase()];
+  const serviceName = title.trim().toLowerCase();
+  const photo = servicePhotos[serviceName];
+
+  const isReiki = serviceName === "reiki healing";
 
   if (photo) {
     return (
@@ -32,8 +34,19 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             alt={`${title} at Science & Spirituality Foundation`}
             className="photo-service-card-image"
             loading="lazy"
+            style={
+              isReiki
+                ? {
+                    objectFit: "cover",
+                    objectPosition: "14% 50%",
+                  }
+                : undefined
+            }
           />
-          <h3 className="photo-service-card-title">{title}</h3>
+
+          <h3 className="photo-service-card-title">
+            {title}
+          </h3>
         </a>
       </article>
     );
