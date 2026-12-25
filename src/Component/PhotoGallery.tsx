@@ -382,9 +382,12 @@ const PhotoGallery: React.FC = () => {
           cursor: pointer;
         }
 
-        @media (max-width: 800px) {
+        /* Tablet: centre the certificate and preserve its natural proportions. */
+        @media (max-width: 900px) {
           .ssf-gallery-v2 .ssf-gallery-wrap {
             width: calc(100% - 40px);
+            max-width: 100%;
+            min-width: 0;
           }
 
           .ssf-gallery-v2 .ssf-training-panel {
@@ -392,11 +395,30 @@ const PhotoGallery: React.FC = () => {
           }
 
           .ssf-gallery-v2 .ssf-training-photo {
-            aspect-ratio: 4 / 3;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+          }
+
+          .ssf-gallery-v2 .ssf-training-photo img {
+            position: static;
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            max-height: none;
+            aspect-ratio: auto 3 / 4;
+            object-fit: contain;
           }
 
           .ssf-gallery-v2 .ssf-training-copy {
             padding: 30px;
+          }
+
+          .ssf-gallery-v2 .ssf-training-copy h1 {
+            font-size: clamp(28px, 4.5vw, 39px);
           }
 
           .ssf-gallery-v2 .ssf-session-grid {
@@ -408,64 +430,136 @@ const PhotoGallery: React.FC = () => {
           }
         }
 
-        @media (max-width: 600px) {
+        /* Phones: one column, full-width images, no artificial image cropping. */
+        @media (max-width: 760px) {
           .ssf-gallery-v2 {
-            padding: 20px 0 45px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 18px 0 42px;
           }
 
           .ssf-gallery-v2 .ssf-gallery-wrap {
-            width: calc(100% - 28px);
+            width: calc(100% - 24px);
           }
 
           .ssf-gallery-v2 .ssf-training-panel {
             border-radius: 13px;
           }
 
-          .ssf-gallery-v2 .ssf-training-photo {
-            aspect-ratio: 1 / 1;
+          .ssf-gallery-v2 .ssf-training-copy {
+            padding: 24px 18px 26px;
           }
 
-          .ssf-gallery-v2 .ssf-training-copy {
-            padding: 25px 22px 30px;
+          .ssf-gallery-v2 .ssf-training-eyebrow {
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            margin-bottom: 12px;
           }
 
           .ssf-gallery-v2 .ssf-training-copy h1 {
-            font-size: 32px;
+            font-size: clamp(26px, 6.7vw, 34px);
+            line-height: 1.2;
+            overflow-wrap: break-word;
+          }
+
+          .ssf-gallery-v2 .ssf-training-description {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            overflow-wrap: break-word;
+          }
+
+          .ssf-gallery-v2 .ssf-recognition-label {
+            margin-bottom: 10px;
+            font-size: 14px;
           }
 
           .ssf-gallery-v2 .ssf-recognition {
             gap: 12px;
+            padding-top: 15px;
           }
 
           .ssf-gallery-v2 .ssf-recognition p {
             font-size: 16px;
+            overflow-wrap: break-word;
           }
 
           .ssf-gallery-v2 .ssf-session-section {
-            margin-top: 40px;
+            margin-top: 34px;
           }
 
           .ssf-gallery-v2 .ssf-session-intro {
             margin-bottom: 22px;
+            padding: 0 8px;
+          }
+
+          .ssf-gallery-v2 .ssf-session-intro h2 {
+            font-size: clamp(27px, 6vw, 34px);
           }
 
           .ssf-gallery-v2 .ssf-session-grid {
             grid-template-columns: minmax(0, 1fr);
-            gap: 18px;
+            gap: 20px;
+            max-width: 520px;
           }
 
-          .ssf-gallery-v2 .ssf-session-media {
-            aspect-ratio: 1 / 1;
+          .ssf-gallery-v2 .ssf-session-card,
+          .ssf-gallery-v2 .ssf-session-button {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+          }
+
+          .ssf-gallery-v2 .ssf-session-media,
+          .ssf-gallery-v2 .ssf-session-card.is-online .ssf-session-media {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            aspect-ratio: auto;
+          }
+
+          .ssf-gallery-v2 .ssf-session-media img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
           }
 
           .ssf-gallery-v2 .ssf-session-caption {
-            min-height: 70px;
-            padding: 14px 16px;
+            min-height: 0;
+            padding: 15px 14px;
+          }
+
+          .ssf-gallery-v2 .ssf-session-title {
+            font-size: 19px;
+            overflow-wrap: break-word;
+          }
+
+          .ssf-gallery-v2 .ssf-gallery-dialog {
+            width: calc(100% - 20px);
+            max-height: calc(100vh - 20px);
+            max-height: calc(100dvh - 20px);
+            padding: 10px;
+          }
+
+          .ssf-gallery-v2 .ssf-lightbox-frame img {
+            max-height: 70vh;
+            max-height: 70dvh;
+            max-width: 100%;
           }
 
           .ssf-gallery-v2 .ssf-lightbox-caption {
-            padding: 0;
+            padding: 0 6px;
             font-size: 17px;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .ssf-gallery-v2 .ssf-recognition {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
           }
         }
 
